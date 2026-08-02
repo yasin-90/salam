@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>معلم‌ها</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top">
+    <h1>معلم‌ها</h1>
+    <nav><a href="/admin/dashboard">داشبورد</a>...<a href="/logout">خروج</a></nav>
+  </div>
+  <form method="POST">
+    <input name="name" placeholder="نام معلم" required>
+    <input name="national_id" placeholder="کد ملی" maxlength="10" required>
+    <button type="submit">افزودن</button>
+  </form>
+  {% for t in teachers %}
+  <div class="row">{{ t.name }} — {{ t.national_id }}</div>
+  {% endfor %}
+</body>
+</html>

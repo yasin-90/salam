@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>تکالیف</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>تکالیف</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+
+  <label class="hw-checkbox" style="margin-inline:30px;">
+    <input type="checkbox" {{ 'checked' if show_all }} onchange="location.href='?{{ 'subject=' ~ subject if subject else '' }}&show_all=' + (this.checked ? '1' : '0')">
+    نمایش تکالیف گذشته (مهلت تمام‌شده)
+  </label>
+
+  <div class="hw-layout">
+    <div class="hw-sidebar">
+      <div class="filter-title">درس‌ها</div>
+      <a href="?show_all={{ '1' if show_all else '0' }}" class="{{ 'active' if not subject }}">همه درس‌ها</a>
+      {% for s in subjects %}
+      <a href="?subject={{ s }}&show_all={{ '1' if show_all else '0' }}" class="{{ 'active' if subject == s }}">{{ s }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="hw-main">
+      {% if not homeworks %}<p class="empty">تکلیفی با این فیلتر پیدا نشد.</p>{% endif %}
+      {% for h in homeworks %}
+      <a href="/homework/{{ h.id }}" style="text-decoration:none;">
+      <div class="row" style="align-items:center;">
+        <div style="display:flex; gap:12px; align-items:center;">
+          {% if h.image %}<img src="{{ url_for('static', filename='uploads/' + h.image) }}" style="width:52px; height:52px; object-fit:cover; border-radius:10px;">{% endif %}
+          <div>
+            <strong style="color:var(--ink);">{{ h.title }}</strong>
+            <div class="meta">{{ h.subject }}</div>
+          </div>
+        </div>
+        <div class="meta">تحویل: {{ h.due_date }}</div>
+      </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

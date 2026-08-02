@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>تکالیف</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>تکالیف</h1><nav><a href="{{ '/admin/dashboard' if session.get('role')=='admin' else '/teacher/dashboard' }}">داشبورد</a><a href="/logout">خروج</a></nav></div>
+
+  <form method="POST" enctype="multipart/form-data">
+    <input name="title" placeholder="عنوان تکلیف" required>
+    <input name="subject" placeholder="نام درس (مثلاً ریاضی)" required>
+    <select name="class_id" required>
+      {% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <input type="date" name="due_date" required>
+    <input type="file" name="image" accept="image/*">
+    <textarea name="description" placeholder="توضیحات (اختیاری)"></textarea>
+    <button type="submit">افزودن</button>
+  </form>
+
+  <label class="hw-checkbox" style="margin-inline:30px;">
+    <input type="checkbox" onchange="location.href='?{{ 'class_id=' ~ class_id if class_id else '' }}{{ '&subject=' ~ subject if subject else '' }}&show_all=' + (this.checked ? '1' : '0')">
+    نمایش تکالیف گذشته (مهلت تمام‌شده)
+  </label>
+
+  <div class="hw-layout">
+    <div class="hw-sidebar">
+      <div class="filter-title">کلاس‌ها</div>
+      <a href="?subject={{ subject }}&show_all={{ '1' if show_all else '0' }}" class="{{ 'active' if not class_id }}">همه کلاس‌ها</a>
+      {% for c in classes %}
+      <a href="?class_id={{ c.id }}&subject={{ subject }}&show_all={{ '1' if show_all else '0' }}" class="{{ 'active' if class_id == c.id }}">{{ c.name }}</a>
+      {% endfor %}
+      <div class="filter-title">درس‌ها</div>
+      <a href="?class_id={{ class_id or '' }}&show_all={{ '1' if show_all else '0' }}" class="{{ 'active' if not subject }}">همه درس‌ها</a>
+      {% for s in subjects %}
+      <a href="?class_id={{ class_id or '' }}&subject={{ s }}&show_all={{ '1' if show_all else '0' }}" class="{{ 'active' if subject == s }}">{{ s }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="hw-main">
+      {% if not homeworks %}<p class="empty">تکلیفی با این فیلتر پیدا نشد.</p>{% endif %}
+      {% for h in homeworks %}
+      <div class="row" style="align-items:flex-start;">
+        <div style="display:flex; gap:12px;">
+          {% if h.image %}<img src="{{ url_for('static', filename='uploads/' + h.image) }}" style="width:64px; height:64px; object-fit:cover; border-radius:10px;">{% endif %}
+          <div>
+            <strong>{{ h.title }}</strong>
+            <div class="meta">{{ h.subject }} · {{ h.class_.name }} · تحویل: {{ h.due_date }} · {{ h.submissions|length }} پاسخ</div>
+          </div>
+        </div>
+        <div><a href="/teacher/homework/{{ h.id }}/submissions">دیدن پاسخ‌ها</a> &nbsp; <a href="/teacher/homework/delete/{{ h.id }}">حذف</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

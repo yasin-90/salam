@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>{{ h.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>جزئیات تکلیف</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+
+  <div class="row" style="flex-direction:column; align-items:stretch; border-inline-start:4px solid var(--gold); padding:22px;">
+    {% if h.image %}<img src="{{ url_for('static', filename='uploads/' + h.image) }}" style="width:100%; max-width:400px; border-radius:12px; margin-bottom:16px;">{% endif %}
+    <h2 style="color:var(--ink); font-size:18px; margin-bottom:10px;">{{ h.title }}</h2>
+    {% if h.description %}<p style="color:var(--ink); line-height:1.9; font-size:14.5px; margin-bottom:14px;">{{ h.description }}</p>{% endif %}
+    <div class="meta">تحویل: {{ h.due_date }}</div>
+  </div>
+
+  {% if is_student %}
+  <div class="info-section" style="padding-top:0;">
+    <h3>{{ 'ویرایش پاسخ من' if my_submission else 'ارسال پاسخ تکلیف' }}</h3>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*">
+      <textarea name="description" placeholder="توضیح پاسخ تکلیف">{{ my_submission.description if my_submission else '' }}</textarea>
+      <button type="submit">{{ 'به‌روزرسانی پاسخ' if my_submission else 'ارسال پاسخ' }}</button>
+    </form>
+    {% if my_submission %}
+    <div class="row" style="flex-direction:column; align-items:stretch; margin-top:14px;">
+      <div class="meta" style="margin-bottom:8px;">آخرین ارسال: {{ my_submission.date }}</div>
+      {% if my_submission.image %}<img src="{{ url_for('static', filename='uploads/' + my_submission.image) }}" style="width:100%; max-width:300px; border-radius:10px; margin-bottom:8px;">{% endif %}
+      {% if my_submission.description %}<p style="color:var(--ink); font-size:14px;">{{ my_submission.description }}</p>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</body>
+</html>

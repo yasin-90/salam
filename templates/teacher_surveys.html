@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>نظرسنجی‌ها</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>نظرسنجی‌ها</h1><nav><a href="{{ '/admin/dashboard' if session.get('role')=='admin' else '/teacher/dashboard' }}">داشبورد</a><a href="/logout">خروج</a></nav></div>
+  <form method="POST">
+    <input name="title" placeholder="عنوان نظرسنجی" required>
+    <select name="class_id">
+      <option value="">همه کلاس‌ها</option>
+      {% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <button type="submit">ساخت و افزودن سؤال</button>
+  </form>
+  {% for s in surveys %}
+  <div class="row">
+    <div><strong>{{ s.title }}</strong><div class="meta">{{ s.class_.name if s.class_ else 'همه کلاس‌ها' }} · {{ s.questions|length }} سؤال</div></div>
+    <div><a href="/teacher/surveys/{{ s.id }}/questions">سؤالات</a> &nbsp; <a href="/teacher/surveys/{{ s.id }}/results">نتایج</a> &nbsp; <a href="/teacher/surveys/delete/{{ s.id }}">حذف</a></div>
+  </div>
+  {% endfor %}
+</body></html>

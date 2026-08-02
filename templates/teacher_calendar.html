@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>تقویم اجرایی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>تقویم اجرایی</h1><nav><a href="/teacher/dashboard">داشبورد</a><a href="/logout">خروج</a></nav></div>
+  <form method="POST">
+    <input name="title" placeholder="عنوان رویداد" required>
+    <input type="date" name="date" required>
+    <select name="type">
+      <option value="general">عمومی</option>
+      <option value="holiday">تعطیلی</option>
+      <option value="exam">آزمون</option>
+      <option value="meeting">جلسه</option>
+    </select>
+    <button type="submit">افزودن</button>
+  </form>
+  {% for e in events %}
+  <div class="row">
+    <div><strong>{{ e.title }}</strong><div class="meta">{{ e.date }}</div></div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span class="badge badge-{{ e.type }}">
+        {{ 'تعطیلی' if e.type == 'holiday' else 'آزمون' if e.type == 'exam' else 'جلسه' if e.type == 'meeting' else 'عمومی' }}
+      </span>
+      <a href="/teacher/calendar/delete/{{ e.id }}">حذف</a>
+    </div>
+  </div>
+  {% endfor %}
+</body></html>

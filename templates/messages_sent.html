@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>پیام‌های ارسالی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>پیام‌های ارسالی</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% if not msgs %}<p class="empty">پیامی نفرستادی.</p>{% endif %}
+  {% for m in msgs %}
+  <a href="/messages/{{ m.id }}" style="text-decoration:none;">
+  <div class="row">
+    <div><strong style="color:var(--ink);">{{ m.subject }}</strong><div class="meta">به: {{ m.recipient_name }} · {{ m.date }}</div></div>
+  </div>
+  </a>
+  {% endfor %}
+</body></html>

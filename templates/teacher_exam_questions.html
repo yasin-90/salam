@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>سؤالات آزمون</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>سؤالات: {{ exam.title }} ({{ 'تستی' if exam.type=='test' else 'تشریحی' }})</h1><nav><a href="/teacher/exams">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  <form method="POST" enctype="multipart/form-data">
+    <textarea name="text" placeholder="متن سؤال" required></textarea>
+    <input type="file" name="image" accept="image/*">
+    {% if exam.type == 'test' %}
+    <input name="option1" placeholder="گزینه ۱" required>
+    <input name="option2" placeholder="گزینه ۲" required>
+    <input name="option3" placeholder="گزینه ۳" required>
+    <input name="option4" placeholder="گزینه ۴" required>
+    <select name="correct_index" required>
+      <option value="0">گزینه صحیح: ۱</option>
+      <option value="1">گزینه صحیح: ۲</option>
+      <option value="2">گزینه صحیح: ۳</option>
+      <option value="3">گزینه صحیح: ۴</option>
+    </select>
+    {% endif %}
+    <button type="submit">افزودن سؤال</button>
+  </form>
+  {% for q in exam.questions %}
+  <div class="row">
+    <div>
+      <strong>{{ loop.index }}. {{ q.text }}</strong>
+      {% if q.image %}<div><img src="{{ url_for('static', filename='uploads/' + q.image) }}" style="width:120px; border-radius:8px; margin-top:6px;"></div>{% endif %}
+      {% if exam.type == 'test' %}
+      <div class="meta">۱) {{ q.option1 }} &nbsp; ۲) {{ q.option2 }} &nbsp; ۳) {{ q.option3 }} &nbsp; ۴) {{ q.option4 }}</div>
+      <div class="meta">پاسخ صحیح: گزینه {{ q.correct_index + 1 }}</div>
+      {% endif %}
+    </div>
+    <a href="/teacher/questions/delete/{{ q.id }}">حذف</a>
+  </div>
+  {% endfor %}
+</body></html>

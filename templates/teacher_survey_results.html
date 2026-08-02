@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>نتایج نظرسنجی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>نتایج: {{ survey.title }}</h1><nav><a href="/teacher/surveys">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% for r in results %}
+  <div class="row" style="flex-direction:column; align-items:stretch;">
+    <div style="display:flex; justify-content:space-between;"><strong>{{ r.text }}</strong><span>{{ r.avg }} از ۵ ({{ r.count }} پاسخ)</span></div>
+    <div class="subject-bar-wrap"><div class="subject-bar" style="width:{{ (r.avg / 5 * 100) }}%;"></div></div>
+  </div>
+  {% endfor %}
+</body></html>

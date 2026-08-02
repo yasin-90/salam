@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>آزمون‌ها</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>آزمون‌ها</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  <form method="POST">
+    <input name="title" placeholder="عنوان آزمون" required>
+    <select name="class_id" required>{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+    <select name="type" required>
+      <option value="test">تستی</option>
+      <option value="essay">تشریحی</option>
+    </select>
+    <input type="date" name="due_date" required>
+    <button type="submit">ساخت آزمون و افزودن سؤال</button>
+  </form>
+  {% for e in exams %}
+  <div class="row">
+    <div><strong>{{ e.title }}</strong><div class="meta">{{ e.class_.name }} · مهلت: {{ e.due_date }} · {{ e.questions|length }} سؤال</div></div>
+    <div>
+      <span class="badge {{ 'badge-exam' if e.type=='test' else 'badge-meeting' }}">{{ 'تستی' if e.type=='test' else 'تشریحی' }}</span>
+      <a href="/teacher/exams/{{ e.id }}/questions">ویرایش سؤالات</a>
+      {% if e.type == 'essay' %}<a href="/teacher/exams/{{ e.id }}/essay-answers">پاسخ‌ها</a>{% endif %}
+      <a href="/teacher/exams/delete/{{ e.id }}">حذف</a>
+    </div>
+  </div>
+  {% endfor %}
+</body></html>

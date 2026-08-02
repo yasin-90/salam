@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><title>پنل {{ name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="top-row">
+      <span class="brand">🏫 دبیرستان دوره اول سلام البرز</span>
+      <a class="logout-link" href="/logout">خروج ⏻</a>
+    </div>
+    <div class="divider"></div>
+    <ul>
+      <li><a href="{{ '/admin/dashboard' if role=='admin' else '/teacher/dashboard' if role=='teacher' else '/student/dashboard' if role=='student' else '/parent/dashboard' }}">🏠 صفحه اول</a></li>
+      <li>
+        <span>📚 آموزشی</span>
+        <div class="dropdown">
+          {% if role in ['teacher', 'admin'] %}
+            <a href="/teacher/homework">📝 تکالیف</a>
+            <a href="/teacher/schedule">📅 برنامه هفتگی</a>
+            <a href="/teacher/exams">🧾 مدیریت آزمون‌ها</a>
+            <a href="/teacher/grades">📊 کارنامه‌ها</a>
+            <a href="/teacher/attendance">✅ حضور و غیاب</a>
+            <a href="/teacher/calendar">🗓️ تقویم مدرسه</a>
+          {% else %}
+            <a href="/homework">📝 تکالیف</a>
+            <a href="/schedule">📅 برنامه هفتگی</a>
+            <a href="/exams/test">🧾 آزمون‌های تستی</a>
+            <a href="/exams/essay">🖊️ آزمون‌های تشریحی</a>
+            <a href="/grades">📊 کارنامه</a>
+            <a href="/attendance">✅ حضور و غیاب</a>
+            <a href="/calendar">🗓️ تقویم مدرسه</a>
+          {% endif %}
+        </div>
+      </li>
+      <li>
+        <span>🧾 مطالعات</span>
+        <div class="dropdown">
+          {% if role in ['teacher', 'admin'] %}
+            <a href="/teacher/study-plan">📖 برنامه پیشنهادی مطالعه</a>
+            <a href="/teacher/study-advice">💬 نظر مشاور مطالعه</a>
+            <a href="/teacher/study-log">✏️ ثبت ساعت مطالعه دانش‌آموز</a>
+          {% else %}
+            <a href="/study-log">⏱️ الگوی ساعات مطالعه</a>
+          {% endif %}
+        </div>
+      </li>
+      <li>
+        <span>💬 ارتباطات</span>
+        <div class="dropdown">
+          <a href="/messages/inbox">📥 پیام‌های دریافتی</a>
+          <a href="/messages/sent">📤 پیام‌های ارسالی</a>
+          <a href="/messages/compose">✉️ ارسال پیام</a>
+          {% if role == 'teacher' %}<a href="/teacher/surveys">📋 نظرسنجی‌ها</a>{% elif role == 'admin' %}<a href="/teacher/surveys">📋 نظرسنجی‌ها</a>{% else %}<a href="/surveys">📋 نظرسنجی‌ها</a>{% endif %}
+        </div>
+      </li>
+      {% if role == 'admin' %}
+      <li>
+        <span>⚙️ مدیریت</span>
+        <div class="dropdown">
+          <a href="/admin/classes">🏫 کلاس‌ها</a>
+          <a href="/admin/students">👨‍🎓 دانش‌آموزان</a>
+          <a href="/admin/teachers">🧑‍🏫 معلم‌ها</a>
+          <a href="/admin/admins">🛡️ مدیران</a>
+          <a href="/admin/announcements">📢 مدیریت اطلاعیه‌ها</a>
+        </div>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  {% if role in ['student', 'parent'] %}
+  <div class="profile-card">
+    <div class="avatar">{{ name[0] }}</div>
+    <div class="pname">{{ name }}</div>
+    <div class="pmeta">{{ 'دانش‌آموز' if role == 'student' else 'والدین' }}</div>
+    <div class="pmeta">امروز: {{ today }}</div>
+  </div>
+  {% endif %}
+
+  <div class="welcome-bar">
+    <h2>خوش اومدی، {{ name }} 👋</h2>
+    <span>{{ 'مدیر' if role == 'admin' else 'معلم' if role == 'teacher' else 'دانش‌آموز' if role == 'student' else 'والدین' }}</span>
+  </div>
+
+  <div class="info-section">
+    <h3>اطلاعیه‌ها</h3>
+    {% if not announcements %}<p class="empty">اطلاعیه‌ای ثبت نشده.</p>{% endif %}
+    {% for a in announcements %}
+    <div class="info-card" style="align-items:flex-start; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; width:100%;">
+        <span class="label">{{ a.title }}</span>
+        <span style="font-size:11.5px; color:var(--muted);">{{ a.date }}</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">{{ a.body[:120] }}{% if a.body|length > 120 %}...{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

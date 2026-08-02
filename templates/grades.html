@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><title>کارنامه</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="top"><h1>کارنامه</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+
+  {% if subs %}
+  <div class="row" style="flex-direction:column; align-items:stretch; margin-inline:30px; padding:20px;">
+    <h3 style="margin-bottom:12px; color:var(--ink); font-size:14.5px;">روند نمرات (درصد)</h3>
+    <canvas id="gradesChart" height="90"></canvas>
+  </div>
+  {% endif %}
+
+  <div class="info-section" style="padding-top:0;">
+    <h3>جدول نمرات</h3>
+    {% if not subs %}<p class="empty">هنوز آزمونی ثبت نشده.</p>{% endif %}
+    {% if subs %}
+    <table style="margin-inline:0; width:100%;">
+      <tr><th>عنوان آزمون</th><th>کلاس</th><th>نمره</th><th>درصد</th></tr>
+      {% for s in subs %}
+      {% set pct = (s.score / s.total * 100) | round | int %}
+      <tr>
+        <td><a href="/grades/{{ s.id }}" style="color:var(--navy); text-decoration:none; font-weight:700;">{{ s.exam.title }}</a></td>
+        <td>{{ s.exam.class_.name }}</td>
+        <td>{{ s.score }}/{{ s.total }}</td>
+        <td style="color:{{ 'var(--green)' if pct >= 60 else 'var(--red)' }}; font-weight:700;">{{ pct }}%</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </div>
+
+  {% if subs %}
+  <script>
+    new Chart(document.getElementById('gradesChart'), {
+      type: 'line',
+      data: {
+        labels: {{ chart_labels | tojson }},
+        datasets: [{
+          label: 'درصد نمره',
+          data: {{ chart_data | tojson }},
+          borderColor: '#5B4FE9',
+          backgroundColor: 'rgba(91,79,233,0.12)',
+          fill: true,
+          tension: 0.3,
+          pointBackgroundColor: '#FF5D8F',
+          pointRadius: 5
+        }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true, max: 100 } },
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+  {% endif %}
+</body>
+</html>

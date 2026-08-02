@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>برنامه پیشنهادی مطالعه</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>برنامه پیشنهادی مطالعه</h1><nav><a href="{{ '/admin/dashboard' if session.get('role')=='admin' else '/teacher/dashboard' }}">داشبورد</a><a href="/logout">خروج</a></nav></div>
+  {% if not classes %}
+  <p class="empty">اول باید یه کلاس بسازی.</p>
+  {% else %}
+  <form method="GET" onchange="this.submit()">
+    <select name="class_id">
+      {% for c in classes %}<option value="{{ c.id }}" {% if c.id == class_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </form>
+  <form method="POST">
+    <input type="hidden" name="class_id" value="{{ class_id }}">
+    <input name="subject" placeholder="نام درس" required>
+    <input type="number" step="0.5" name="weekly_hours" placeholder="ساعت پیشنهادی در هفته" required>
+    <button type="submit">ثبت / به‌روزرسانی</button>
+  </form>
+  {% for p in plans %}
+  <div class="row">
+    <span><strong>{{ p.subject }}</strong> — {{ p.weekly_hours }} ساعت در هفته</span>
+    <a href="/teacher/study-plan/delete/{{ p.id }}">حذف</a>
+  </div>
+  {% endfor %}
+  {% endif %}
+</body></html>

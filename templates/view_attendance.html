@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>حضور و غیاب</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>حضور و غیاب</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  <div class="info-card" style="margin-inline:30px; margin-bottom:18px;">
+    <span class="label">درصد حضور</span>
+    <span class="value" style="color:{{ 'var(--green)' if pct >= 80 else 'var(--red)' }};">{{ pct }}%  ({{ present }} از {{ total }})</span>
+  </div>
+  {% if not records %}<p class="empty">رکوردی ثبت نشده.</p>{% endif %}
+  {% for r in records %}
+  {% set color = 'var(--green)' if r.status == 'present' else 'var(--red)' if r.status == 'absent' else 'var(--gold)' %}
+  {% set label = 'حاضر' if r.status == 'present' else 'غایب' if r.status == 'absent' else 'تأخیر' %}
+  <div class="row" style="border-inline-start:4px solid {{ color }};">
+    <strong>{{ r.date }}</strong>
+    <strong style="color:{{ color }};">{{ label }}</strong>
+  </div>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>نظر مشاور مطالعه</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>نظر مشاور مطالعه</h1><nav><a href="{{ '/admin/dashboard' if session.get('role')=='admin' else '/teacher/dashboard' }}">داشبورد</a><a href="/logout">خروج</a></nav></div>
+  <form method="POST">
+    <select name="student_id" required>
+      <option value="">دانش‌آموز رو انتخاب کن</option>
+      {% for s in students %}<option value="{{ s.id }}">{{ s.name }} — {{ s.class_.name }}</option>{% endfor %}
+    </select>
+    <textarea name="text" placeholder="نظر خودت رو بنویس" required></textarea>
+    <button type="submit">ثبت نظر</button>
+  </form>
+  {% for a in advice %}
+  <div class="row" style="flex-direction:column; align-items:stretch;">
+    <div style="display:flex; justify-content:space-between;"><strong>{{ a.student.name }}</strong><span class="meta">{{ a.date }}</span></div>
+    <p style="font-size:13.5px; color:var(--ink); margin-top:6px;">{{ a.text }}</p>
+  </div>
+  {% endfor %}
+</body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>حضور و غیاب</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>حضور و غیاب</h1><nav><a href="/teacher/dashboard">داشبورد</a><a href="/logout">خروج</a></nav></div>
+  {% if not classes %}
+  <p class="empty">اول باید یه کلاس بسازی.</p>
+  {% else %}
+  <form method="GET" onchange="this.submit()">
+    <select name="class_id">
+      {% for c in classes %}<option value="{{ c.id }}" {% if c.id == class_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ date }}">
+  </form>
+  <form method="POST">
+    <input type="hidden" name="class_id" value="{{ class_id }}">
+    <input type="hidden" name="date" value="{{ date }}">
+    <div style="width:100%;">
+      {% for s in students %}
+      <div class="row" style="align-items:center;">
+        <strong>{{ s.name }}</strong>
+        <select name="status_{{ s.id }}" style="width:130px;">
+          <option value="present" {% if existing.get(s.id, 'present') == 'present' %}selected{% endif %}>حاضر</option>
+          <option value="absent" {% if existing.get(s.id) == 'absent' %}selected{% endif %}>غایب</option>
+          <option value="late" {% if existing.get(s.id) == 'late' %}selected{% endif %}>تأخیر</option>
+        </select>
+      </div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="save" style="margin-inline:30px; margin-top:10px;">ثبت حضور و غیاب</button>
+  </form>
+  {% endif %}
+</body>
+</html>

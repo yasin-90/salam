@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دانش‌آموزان</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="top">
+    <h1>دانش‌آموزان</h1>
+    <nav><a href="/admin/dashboard">داشبورد</a><a href="/logout">خروج</a></nav>
+  </div>
+
+  {% if not classes %}
+  <p class="empty">اول باید حداقل یه کلاس بسازی.</p>
+  {% else %}
+  <form method="POST">
+    <input name="name" placeholder="نام دانش‌آموز" required>
+    <input name="national_id" placeholder="کد ملی دانش‌آموز" maxlength="10" required>
+    <select name="class_id" required>
+      {% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <button type="submit">افزودن</button>
+  </form>
+  {% endif %}
+
+  {% for c in classes %}
+  {% set list = students | selectattr('class_id', 'equalto', c.id) | list %}
+  {% if list %}
+  <div style="margin-inline:30px; margin-bottom:18px;">
+    <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:8px;">{{ c.name }}</div>
+    {% for s in list %}
+    <div class="row">
+      <span>{{ s.name }} — کد ملی: {{ s.national_id }}</span>
+      <a href="/admin/students/delete/{{ s.id }}">حذف</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endfor %}
+
+  {% if classes and not students %}
+  <p class="empty">هنوز دانش‌آموزی ثبت نشده.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>{{ a.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>جزئیات اطلاعیه</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  <div class="row" style="flex-direction:column; align-items:stretch; border-inline-start:4px solid var(--navy); padding:22px;">
+    <h2 style="color:var(--ink); font-size:18px; margin-bottom:10px;">{{ a.title }}</h2>
+    <p style="color:var(--ink); line-height:1.9; font-size:14.5px; margin-bottom:14px;">{{ a.body }}</p>
+    <div class="meta">{{ a.class_.name if a.class_ else 'همه کلاس‌ها' }} · {{ a.date }}</div>
+  </div>
+</body>
+</html>

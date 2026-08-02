@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>{{ s.exam.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>جزئیات نمره</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% set pct = (s.score / s.total * 100) | round | int %}
+  <div class="row" style="flex-direction:column; align-items:stretch; border-inline-start:4px solid {{ 'var(--green)' if pct >= 60 else 'var(--red)' }}; padding:22px;">
+    <h2 style="color:var(--ink); font-size:18px; margin-bottom:6px;">{{ s.exam.title }}</h2>
+    <div class="meta" style="margin-bottom:14px;">{{ s.exam.class_.name }} · مهلت: {{ s.exam.due_date }}</div>
+    <div style="font-size:32px; font-weight:800; color:{{ 'var(--green)' if pct >= 60 else 'var(--red)' }};">{{ s.score }} از {{ s.total }} ({{ pct }}%)</div>
+  </div>
+</body>
+</html>

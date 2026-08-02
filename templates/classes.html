@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><title>کلاس‌ها</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="top">
+    <h1>کلاس‌ها</h1>
+    <nav>
+      <nav><a href="/admin/dashboard">داشبورد</a>...
+      <a href="/admin/students">دانش‌آموزان</a>
+      <a href="/logout">خروج</a>
+    </nav>
+  </div>
+  <form method="POST">
+    <input name="name" placeholder="نام کلاس (مثلاً هفتم الف)" required>
+    <button type="submit">افزودن</button>
+  </form>
+  {% for c in classes %}
+  <div class="row">
+    <span>{{ c.name }}</span>
+    <a href="/teacher/classes/delete/{{ c.id }}">حذف</a>
+  </div>
+  {% endfor %}
+</body>
+</html>

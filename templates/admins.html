@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>مدیران</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>مدیران</h1><nav><a href="/admin/dashboard">داشبورد</a><a href="/logout">خروج</a></nav></div>
+  <form method="POST">
+    <input name="name" placeholder="نام مدیر" required>
+    <input name="national_id" placeholder="کد ملی" maxlength="10" required>
+    <button type="submit">افزودن</button>
+  </form>
+  {% for a in admins %}
+  <div class="row"><span>{{ a.name }} — {{ a.national_id }}</span><a href="/admin/admins/delete/{{ a.id }}">حذف</a></div>
+  {% endfor %}
+</body></html>

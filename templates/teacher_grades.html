@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>کارنامه‌ها</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>کارنامه‌ها</h1><nav><a href="/teacher/dashboard">داشبورد</a><a href="/logout">خروج</a></nav></div>
+  <form method="GET" onchange="this.submit()">
+    <select name="class_id">
+      <option value="">انتخاب کلاس</option>
+      {% for c in classes %}<option value="{{ c.id }}" {% if class_id == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </form>
+  {% for s in students %}
+  <div class="row" style="align-items:center;">
+    <strong>{{ s.name }}</strong>
+    <div>
+      {% if s.submissions %}
+        {% for sub in s.submissions %}
+        {% set pct = (sub.score / sub.total * 100) | round | int %}
+        <span style="margin-inline-start:10px; font-size:12.5px; color:{{ 'var(--green)' if pct >= 60 else 'var(--red)' }}; font-weight:700;">{{ sub.exam.title }}: {{ sub.score }}/{{ sub.total }}</span>
+        {% endfor %}
+      {% else %}
+        <span class="meta">هنوز آزمونی نداده</span>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</body>
+</html>

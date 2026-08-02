@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>راه‌اندازی اولیه</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="card">
+    <h1>ثبت اولین مدیر</h1>
+    <form method="POST">
+      <input name="name" placeholder="نام و نام خانوادگی" required>
+      <input name="national_id" placeholder="کد ملی" maxlength="10" required>
+      <button type="submit">ثبت</button>
+    </form>
+  </div>
+</body>
+</html>

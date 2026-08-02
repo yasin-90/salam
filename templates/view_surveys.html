@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>نظرسنجی‌ها</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>نظرسنجی‌ها</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% if not surveys %}<p class="empty">نظرسنجی‌ای ثبت نشده.</p>{% endif %}
+  {% for s in surveys %}
+  <div class="row">
+    <div><strong>{{ s.title }}</strong><div class="meta">{{ s.questions|length }} سؤال</div></div>
+    {% if s.id in answered_ids %}
+      <span style="color:var(--green); font-weight:700;">پاسخ داده شد ✓</span>
+    {% else %}
+      <a href="/surveys/{{ s.id }}/take" style="background:var(--navy); color:#fff; padding:8px 14px; border-radius:8px;">شرکت در نظرسنجی</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</body></html>

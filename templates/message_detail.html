@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>{{ m.subject }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>جزئیات پیام</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  <div class="row" style="flex-direction:column; align-items:stretch; border-inline-start:4px solid var(--navy); padding:22px;">
+    <h2 style="color:var(--ink); font-size:17px; margin-bottom:8px;">{{ m.subject }}</h2>
+    <div class="meta" style="margin-bottom:14px;">از: {{ m.sender_name }} · به: {{ m.recipient_name }} · {{ m.date }}</div>
+    <p style="color:var(--ink); line-height:1.9; font-size:14px;">{{ m.body }}</p>
+  </div>
+</body></html>

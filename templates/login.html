@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><title>دبیرستان دوره ی اول سلام البرز</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <span class="float-icon" style="left:6%; animation-delay:0s;">📚</span>
+  <span class="float-icon" style="left:16%; animation-delay:3s;">✏️</span>
+  <span class="float-icon" style="left:82%; animation-delay:1.5s;">⭐</span>
+  <span class="float-icon" style="left:90%; animation-delay:5s;">📐</span>
+  <span class="float-icon" style="left:50%; animation-delay:7s;">💡</span>
+  <span class="float-icon" style="left:70%; animation-delay:9s;">🧠</span>
+  <div class="login-stack">
+  <div class="card">
+    <div class="logo-row">
+      <div class="letter-sq" style="background:#FFC93C; color:#2B2740">س</div>
+      <div class="letter-sq" style="background:#5B4FE9">ل</div>
+      <div class="letter-sq" style="background:#F4436C">ا</div>
+      <div class="letter-sq" style="background:#00B8A9">م</div>
+    </div>
+    <h1>دبیرستان دوره ی اول سلام البرز</h1>
+    <p class="sub">کد ملی خودت رو وارد کن</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST">
+      <input name="national_id" placeholder="کد ملی" maxlength="10" required>
+      <button type="submit">ورود</button>
+    </form>
+    <footer>تأسیس ۱۳۸۰</footer>
+  </div>
+  <div class="credit-tag">Designed By Gitlander<br>Arsam Ghobeishavi</div>
+</div>
+</body>
+</html>

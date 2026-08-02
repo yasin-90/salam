@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>{{ exam.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>{{ exam.title }}</h1><nav><a href="/logout">خروج</a></nav></div>
+  <form method="POST" style="flex-direction:column; align-items:stretch;">
+    {% for q in exam.questions %}
+    <div class="row" style="flex-direction:column; align-items:stretch; border-inline-start:4px solid var(--navy);">
+      <strong>{{ loop.index }}. {{ q.text }}</strong>
+      {% if q.image %}<img src="{{ url_for('static', filename='uploads/' + q.image) }}" style="max-width:100%; border-radius:8px; margin:8px 0;">{% endif %}
+      <div style="margin-top:8px;">
+        <label style="display:block; padding:6px 0;"><input type="radio" name="q_{{ q.id }}" value="0" required> {{ q.option1 }}</label>
+        <label style="display:block; padding:6px 0;"><input type="radio" name="q_{{ q.id }}" value="1"> {{ q.option2 }}</label>
+        <label style="display:block; padding:6px 0;"><input type="radio" name="q_{{ q.id }}" value="2"> {{ q.option3 }}</label>
+        <label style="display:block; padding:6px 0;"><input type="radio" name="q_{{ q.id }}" value="3"> {{ q.option4 }}</label>
+      </div>
+    </div>
+    {% endfor %}
+    <button type="submit" style="margin-inline:30px; width:calc(100% - 60px);">ثبت پاسخ‌ها</button>
+  </form>
+</body>
+</html>

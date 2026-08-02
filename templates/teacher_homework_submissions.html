@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>پاسخ‌های تکلیف</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>پاسخ‌های: {{ h.title }}</h1><nav><a href="/teacher/homework">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% if not h.submissions %}<p class="empty">هنوز کسی پاسخ نداده.</p>{% endif %}
+  {% for sub in h.submissions %}
+  <div class="row" style="flex-direction:column; align-items:stretch;">
+    <div style="display:flex; justify-content:space-between;"><strong>{{ sub.student.name }}</strong><span class="meta">{{ sub.date }}</span></div>
+    {% if sub.image %}<img src="{{ url_for('static', filename='uploads/' + sub.image) }}" style="width:180px; border-radius:10px; margin:8px 0;">{% endif %}
+    {% if sub.description %}<p style="font-size:13.5px; color:var(--ink);">{{ sub.description }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ثبت ساعت مطالعه</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="top">
+    <h1>ثبت ساعت مطالعه دانش‌آموز</h1>
+    <nav><a href="{{ '/admin/dashboard' if session.get('role')=='admin' else '/teacher/dashboard' }}">داشبورد</a><a href="/logout">خروج</a></nav>
+  </div>
+
+  <form method="GET" onchange="this.submit()">
+    <select name="student_id">
+      <option value="">دانش‌آموز رو انتخاب کن</option>
+      {% for s in students %}
+      <option value="{{ s.id }}" {% if s.id == student_id %}selected{% endif %}>{{ s.name }} — {{ s.class_.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% if student_id %}
+  <form method="POST">
+    <input type="hidden" name="student_id" value="{{ student_id }}">
+    <input name="subject" placeholder="نام درس" required>
+    <input type="number" step="0.5" name="hours" placeholder="تعداد ساعت" required>
+    <input type="date" name="date" required>
+    <button type="submit">ثبت مطالعه</button>
+  </form>
+
+  {% if not logs %}<p class="empty">هنوز چیزی برای این دانش‌آموز ثبت نشده.</p>{% endif %}
+  {% for l in logs %}
+  <div class="row">
+    <div><strong>{{ l.subject }}</strong><div class="meta">{{ l.date }} · {{ l.hours }} ساعت</div></div>
+    <a href="/teacher/study-log/delete/{{ l.id }}">حذف</a>
+  </div>
+  {% endfor %}
+  {% endif %}
+</body>
+</html>

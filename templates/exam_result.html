@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>نتیجه آزمون</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="card">
+    <h1>آزمون تحویل داده شد</h1>
+    <p style="font-size:32px; font-weight:800; color:var(--navy); margin:16px 0;">{{ score }} از {{ total }}</p>
+    <a href="/exams" style="display:block; background:var(--navy); color:#fff; padding:12px; border-radius:9px; text-decoration:none; font-weight:700;">بازگشت به آزمون‌ها</a>
+  </div>
+</body>
+</html>

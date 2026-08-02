@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>اطلاعیه‌ها</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>اطلاعیه‌ها</h1><nav><a href="/admin/dashboard">داشبورد</a>...<a href="/logout">خروج</a></nav></div>
+  <form method="POST">
+    <input name="title" placeholder="عنوان اطلاعیه" required>
+    <select name="class_id">
+      <option value="">برای همه کلاس‌ها</option>
+      {% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <textarea name="body" placeholder="متن اطلاعیه" required></textarea>
+    <button type="submit">انتشار</button>
+  </form>
+  {% for a in announcements %}
+<div class="row" style="border-inline-start:4px solid var(--navy);">
+  <a href="/teacher/announcements/{{ a.id }}" style="text-decoration:none; flex:1;">
+    <strong style="color:var(--ink);">{{ a.title }}</strong><div class="meta">{{ a.class_.name if a.class_ else 'همه کلاس‌ها' }} · {{ a.date }}</div>
+  </a>
+  <a href="/teacher/announcements/delete/{{ a.id }}">حذف</a>
+</div>
+{% endfor %}
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>الگوی ساعات مطالعه</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>الگوی ساعات مطالعه</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+
+  <div class="info-section" style="padding-top:0;">
+    <h3>برنامه پیشنهادی مطالعه (توسط مدرسه)</h3>
+    {% if not plans %}<p class="empty">برنامه‌ای برای کلاس شما تعیین نشده.</p>{% endif %}
+    {% for p in plans %}
+    {% set done = by_subject.get(p.subject, 0) %}
+    <div class="row" style="flex-direction:column; align-items:stretch;">
+      <div style="display:flex; justify-content:space-between;"><strong>{{ p.subject }}</strong><span>{{ done }} از {{ p.weekly_hours }} ساعت</span></div>
+      <div class="subject-bar-wrap"><div class="subject-bar" style="width:{{ (done / p.weekly_hours * 100) if p.weekly_hours else 0 }}%; background:{{ 'var(--green)' if done >= p.weekly_hours else 'var(--gold)' }};"></div></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="info-card" style="margin-inline:30px; margin-bottom:18px;">
+    <span class="label">مجموع ساعات مطالعه ثبت‌شده</span>
+    <span class="value">{{ total }} ساعت</span>
+  </div>
+
+  {% if is_student %}
+  <form method="POST">
+    <input name="subject" placeholder="نام درس" required>
+    <input type="number" step="0.5" name="hours" placeholder="تعداد ساعت" required>
+    <input type="date" name="date" required>
+    <button type="submit">ثبت مطالعه</button>
+  </form>
+  {% endif %}
+
+  <div class="info-section" style="padding-top:0;">
+    <h3>تاریخچه ثبت مطالعه</h3>
+    {% if not logs %}<p class="empty">هنوز چیزی ثبت نشده.</p>{% endif %}
+    {% for l in logs %}
+    <div class="row">
+      <div><strong>{{ l.subject }}</strong><div class="meta">{{ l.date }} · {{ l.hours }} ساعت</div></div>
+      {% if is_student %}<a href="/study-log/delete/{{ l.id }}">حذف</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="info-section" style="padding-top:0;">
+    <h3>نظر مشاور</h3>
+    {% if not advice %}<p class="empty">تا این لحظه نظری ثبت نشده.</p>{% endif %}
+    {% for a in advice %}
+    <div class="row" style="flex-direction:column; align-items:stretch; border-inline-start:4px solid var(--navy);">
+      <span class="meta">{{ a.date }}</span>
+      <p style="font-size:13.5px; color:var(--ink); margin-top:4px;">{{ a.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</body></html>

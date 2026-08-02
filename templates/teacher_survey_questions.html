@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>سؤالات نظرسنجی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>سؤالات: {{ survey.title }}</h1><nav><a href="/teacher/surveys">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  <form method="POST">
+    <textarea name="text" placeholder="متن سؤال (پاسخ به‌صورت امتیاز ۱ تا ۵)" required></textarea>
+    <button type="submit">افزودن سؤال</button>
+  </form>
+  {% for q in survey.questions %}
+  <div class="row"><strong>{{ loop.index }}. {{ q.text }}</strong></div>
+  {% endfor %}
+</body></html>

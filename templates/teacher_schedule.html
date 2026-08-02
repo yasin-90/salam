@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>برنامه هفتگی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top">
+    <h1>برنامه هفتگی</h1>
+    <nav><a href="/teacher/dashboard">داشبورد</a><a href="/logout">خروج</a></nav>
+  </div>
+  {% if not classes %}
+  <p class="empty">اول باید یه کلاس بسازی.</p>
+  {% else %}
+  <form method="GET" onchange="this.submit()">
+    <select name="class_id">
+      {% for c in classes %}
+      <option value="{{ c.id }}" {% if selected_class and c.id == selected_class.id %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+  <form method="POST">
+    <input type="hidden" name="class_id" value="{{ selected_class.id }}">
+    <table>
+      <tr><th>زنگ</th>{% for d in days %}<th>{{ d }}</th>{% endfor %}</tr>
+      {% for p in periods %}
+      <tr>
+        <td><strong>زنگ {{ p }}</strong></td>
+        {% for d in days %}
+        {% set e = grid.get((d, p)) %}
+        <td>
+          <input name="subject_{{ d }}_{{ p }}" placeholder="درس" value="{{ e.subject if e else '' }}">
+          <input name="teacher_{{ d }}_{{ p }}" placeholder="معلم" value="{{ e.teacher if e else '' }}">
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    <button type="submit" class="save">ذخیره برنامه</button>
+  </form>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>برنامه هفتگی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top">
+    <h1>برنامه هفتگی</h1>
+    <nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav>
+  </div>
+  <table>
+    <tr><th>زنگ</th>{% for d in days %}<th>{{ d }}</th>{% endfor %}</tr>
+    {% for p in periods %}
+    <tr>
+      <td><strong>زنگ {{ p }}</strong></td>
+      {% for d in days %}
+      {% set e = grid.get((d, p)) %}
+      <td>
+        <strong>{{ e.subject if e and e.subject else '—' }}</strong>
+        {% if e and e.teacher %}<span>{{ e.teacher }}</span>{% endif %}
+      </td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

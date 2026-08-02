@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>آزمون‌های تستی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>آزمون‌های تستی</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% if not exams %}<p class="empty">آزمونی ثبت نشده.</p>{% endif %}
+  {% for e in exams %}
+  <div class="row">
+    <div><strong>{{ e.title }}</strong><div class="meta">مهلت: {{ e.due_date }} · {{ e.questions|length }} سؤال</div></div>
+    {% if e.id in subs %}
+      <strong style="color:var(--green)">{{ subs[e.id].score }}/{{ subs[e.id].total }}</strong>
+    {% elif session_role == 'student' %}
+      <a href="/exams/{{ e.id }}/take" style="background:var(--navy); color:#fff; padding:8px 14px; border-radius:8px;">شروع آزمون</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</body>
+</html>

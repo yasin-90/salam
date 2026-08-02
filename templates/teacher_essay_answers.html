@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>پاسخ‌های تشریحی</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>پاسخ‌ها: {{ exam.title }}</h1><nav><a href="/teacher/exams">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% if not answers_by_student %}<p class="empty">هنوز کسی پاسخ نداده.</p>{% endif %}
+  {% for sid, answers in answers_by_student.items() %}
+  <div class="row" style="flex-direction:column; align-items:stretch;">
+    <strong style="margin-bottom:8px;">{{ students[sid].name }}</strong>
+    {% for a in answers %}
+    <div style="margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+      <div class="meta">{{ a.question.text }}</div>
+      <p style="font-size:13.5px; color:var(--ink);">{{ a.answer_text }}</p>
+      <form method="POST" action="/teacher/essay-answers/score/{{ a.id }}" style="display:flex; gap:6px; box-shadow:none; padding:0; background:none;">
+        <input type="number" name="score" placeholder="نمره" value="{{ a.score if a.score is not none else '' }}" style="width:80px;">
+        <button type="submit">ثبت نمره</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</body></html>

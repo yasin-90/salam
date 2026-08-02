@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><title>{{ 'ورود والدین' if parent else 'ورود دانش‌آموز' }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>{{ 'ورود والدین' if parent else 'ورود دانش‌آموز' }}</h1>
+    {% if students %}
+    <form method="POST">
+      <select name="student_id" required>
+        <option value="">{{ 'فرزندت رو انتخاب کن' if parent else 'اسمتو انتخاب کن' }}</option>
+        {% for s in students %}
+        <option value="{{ s.id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">ورود</button>
+    </form>
+    {% else %}
+    <p class="empty">هنوز دانش‌آموزی ثبت نشده.</p>
+    {% endif %}
+    <a class="back" href="/">بازگشت</a>
+  </div>
+</body>
+</html>

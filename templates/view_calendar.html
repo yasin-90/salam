@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>تقویم مدرسه</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="top"><h1>تقویم مدرسه</h1><nav><a href="javascript:history.back()">بازگشت</a><a href="/logout">خروج</a></nav></div>
+  {% if not events %}<p class="empty">رویدادی ثبت نشده.</p>{% endif %}
+  {% for e in events %}
+  <div class="row">
+    <div><strong>{{ e.title }}</strong><div class="meta">{{ e.date }}</div></div>
+    <span class="badge badge-{{ e.type }}">
+      {{ 'تعطیلی' if e.type == 'holiday' else 'آزمون' if e.type == 'exam' else 'جلسه' if e.type == 'meeting' else 'عمومی' }}
+    </span>
+  </div>
+  {% endfor %}
+</body></html>
